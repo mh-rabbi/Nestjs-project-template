@@ -35,4 +35,9 @@ export class UsersService {
         const res = await this.userRepo.delete(id);
         return res;
     }
+
+    async findByEmail(email: string) {
+        return await this.userRepo.findOne({where: {email}});
+    }
+    
 }

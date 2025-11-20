@@ -11,6 +11,8 @@ export class User {
   email: string;
   @Column({ nullable: true })
   phone: string;
+  @Column()
+  password: string;
 }
 
 export class UserEntity {}
