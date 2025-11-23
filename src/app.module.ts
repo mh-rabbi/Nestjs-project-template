@@ -5,6 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { ConfigModule } from '@nestjs/config';
+import { MedicineReminderModule } from './medicine-reminder/medicine-reminder.module';
 
 @Module({
   imports: [
@@ -20,9 +21,12 @@ import { ConfigModule } from '@nestjs/config';
     }),
     ConfigModule.forRoot({
       isGlobal: true,
+      envFilePath: '.env',
+
     }),
      UsersModule,
      AuthModule,
+     MedicineReminderModule,
   ],
   controllers: [AppController],
   providers: [AppService],
